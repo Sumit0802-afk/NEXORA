@@ -16,7 +16,7 @@ export function BrandLogo({
   return (
     <span className={`vx-logo-badge vx-logo-${variant} ${className}`.trim()}>
       <Image
-        src="/vastux-logo.jpg"
+        src="/vastux-logo.png"
         alt="VASTUX"
         width={1024}
         height={341}

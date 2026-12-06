@@ -73,7 +73,7 @@ export function StartupSplash() {
         <div className="vx-splash-card">
           <div className="vx-splash-sheen" aria-hidden="true" />
           <Image
-            src="/vastux-logo.jpg"
+            src="/vastux-logo.png"
             alt="VASTUX"
             width={1024}
             height={341}

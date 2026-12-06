@@ -4886,10 +4886,15 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 45%, #190d33 0%, #0d061c 70%, #070311 100%);
-  border: 1px solid rgba(155, 114, 255, 0.34);
+  background-color: #0d061c;
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.09) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, #211045 0%, #0e0620 70%, #070311 100%);
+  background-size: 14px 14px, 14px 14px, 100% 100%;
+  border: 1px solid rgba(155, 114, 255, 0.36);
   border-radius: 10px;
-  padding: 4px 10px;
+  padding: 5px 12px;
   box-shadow: 0 3px 14px rgba(17, 8, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
   flex-shrink: 0;
@@ -4897,15 +4902,15 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 .vx-logo-badge:hover {
-  border-color: rgba(168, 85, 247, 0.58);
-  box-shadow: 0 5px 18px rgba(124, 58, 237, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(168, 85, 247, 0.62);
+  box-shadow: 0 5px 18px rgba(124, 58, 237, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .vx-logo-img {
   display: block;
   height: 28px;
   width: auto;
   object-fit: contain;
-  border-radius: 5px;
+  filter: drop-shadow(0 2px 8px rgba(147, 51, 234, 0.35));
 }
 .vx-logo-header {
   padding: 4px 10px;
@@ -5061,7 +5066,7 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  filter: drop-shadow(0 8px 24px rgba(168, 85, 247, 0.45));
 }
 .vx-splash-meta {
   display: flex;
