@@ -1,5 +1,5 @@
 {
-  "name": "nexora-smart-studio",
+  "name": "vastux-studio",
   "private": true,
   "version": "0.1.0",
   "workspaces": ["apps/web", "packages/design-schema"],

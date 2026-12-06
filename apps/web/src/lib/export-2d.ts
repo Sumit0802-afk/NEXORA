@@ -349,7 +349,7 @@ export function generateSingleFloorSvg(
         <line x1="${tbW * 0.72}" y1="0" x2="${tbW * 0.72}" y2="${tbH}" stroke="#D1CEE0" stroke-width="${scale * 0.08}" />
         
         <!-- Left: Project & Studio Info -->
-        <text x="${scale * 1.2}" y="${scale * 2.0}" font-size="${scale * 1.35}" font-weight="900" fill="#1C183C" letter-spacing="1">NEXORA ARCHITECTURAL STUDIO</text>
+        <text x="${scale * 1.2}" y="${scale * 2.0}" font-size="${scale * 1.35}" font-weight="900" fill="#1C183C" letter-spacing="1">VASTUX ARCHITECTURAL STUDIO</text>
         <text x="${scale * 1.2}" y="${scale * 3.6}" font-size="${scale * 1.05}" font-weight="600" fill="#4B476D">PROJECT: ${projectName.toUpperCase()}</text>
         <text x="${scale * 1.2}" y="${scale * 5.0}" font-size="${scale * 0.75}" fill="#787498">PLOT: ${plotW} × ${plotL} ${units} (${(plotW * plotL).toFixed(1)} sq ${units})</text>
         
@@ -380,7 +380,7 @@ export function exportFloorPlanAsSvgFile(
   const levelIdx = options.levelIndex ?? 0;
   const svgString = generateSingleFloorSvg(plan, levelIdx, options);
   const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-  const fname = filename || `nexora-${plan.projectId || "design"}-floor-${levelIdx + 1}.svg`;
+  const fname = filename || `vastux-${plan.projectId || "design"}-floor-${levelIdx + 1}.svg`;
   triggerDownload(blob, fname);
 }
 
@@ -422,7 +422,7 @@ export async function exportFloorPlanAsPngFile(
 
         URL.revokeObjectURL(url);
         const dataUrl = canvas.toDataURL("image/png");
-        const fname = filename || `nexora-${plan.projectId || "design"}-floor-${levelIdx + 1}.png`;
+        const fname = filename || `vastux-${plan.projectId || "design"}-floor-${levelIdx + 1}.png`;
         triggerDownload(dataUrl, fname);
         resolve();
       } catch (err) {
@@ -523,6 +523,6 @@ export async function exportFloorPlanAsPdfFile(
     });
   }
 
-  const fname = filename || `nexora-${plan.projectId || "design"}-floor-plan.pdf`;
+  const fname = filename || `vastux-${plan.projectId || "design"}-floor-plan.pdf`;
   doc.save(fname);
 }

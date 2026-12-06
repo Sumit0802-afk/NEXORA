@@ -127,7 +127,7 @@ describe("Architectural Drawing Sheets Engine", () => {
       800,
       DEFAULT_SHEET_META
     );
-    expect(borderSvg).toContain("NEXORA ARCHITECTURAL STUDIO");
+    expect(borderSvg).toContain("VASTUX ARCHITECTURAL STUDIO");
     expect(borderSvg).toContain("DRAWING SHEET");
     expect(borderSvg).toContain("A-101");
     expect(borderSvg).toContain("PRELIMINARY");

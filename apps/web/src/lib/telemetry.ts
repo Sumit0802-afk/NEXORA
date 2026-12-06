@@ -28,9 +28,9 @@ export interface TelemetryEvent {
   properties?: Record<string, string | number | boolean>;
 }
 
-const FEEDBACK_STORAGE_KEY = 'nexora_user_feedback_v1';
-const TELEMETRY_STORAGE_KEY = 'nexora_telemetry_events_v1';
-export const NEXORA_VERSION = 'v1.0.0-beta.1';
+const FEEDBACK_STORAGE_KEY = 'vastux_user_feedback_v1';
+const TELEMETRY_STORAGE_KEY = 'vastux_telemetry_events_v1';
+export const VASTUX_VERSION = 'v1.0.0-beta.1';
 
 // In-memory fallback stores for SSR / test environments (no localStorage)
 let _memFeedback: UserFeedback[] = [];
@@ -51,7 +51,7 @@ export function captureDiagnostics(planStats?: { projectId?: string; roomCount?:
       roomCount: planStats?.roomCount,
       levelCount: planStats?.levelCount,
       units: planStats?.units,
-      appVersion: NEXORA_VERSION,
+      appVersion: VASTUX_VERSION,
     };
   }
   return {
@@ -62,7 +62,7 @@ export function captureDiagnostics(planStats?: { projectId?: string; roomCount?:
     roomCount: planStats?.roomCount,
     levelCount: planStats?.levelCount,
     units: planStats?.units,
-    appVersion: NEXORA_VERSION,
+    appVersion: VASTUX_VERSION,
   };
 }
 

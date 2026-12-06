@@ -23,7 +23,7 @@ def _login(c, email="a@example.com", password="correct horse"):
     if r.status_code != 200:
         return r
     assert r.json() == {"otpRequired": True, "email": email.lower()}
-    assert c.cookies.get("nexora_session") is None  # no session until the code is entered
+    assert c.cookies.get("vastux_session") is None  # no session until the code is entered
     code = _state["sent"][-1][1]
     return c.post("/api/auth/login/verify", json={"email": email, "code": code})
 
@@ -238,9 +238,9 @@ def test_login_logout_flow(client):
 
 def test_logout_invalidates_server_side(client):
     _signup(client)
-    token = client.cookies.get("nexora_session")
+    token = client.cookies.get("vastux_session")
     client.post("/api/auth/logout")
-    client.cookies.set("nexora_session", token)
+    client.cookies.set("vastux_session", token)
     assert client.get("/api/auth/me").status_code == 401
 
 
@@ -282,7 +282,7 @@ def test_first_verified_account_adopts_legacy_projects_only(client):
 def test_demo_user_cannot_login(client):
     with client.session_factory() as db:
         ensure_demo_user(db)
-    r = client.post("/api/auth/login", json={"email": "demo@nexora.local", "password": "anything123"})
+    r = client.post("/api/auth/login", json={"email": "demo@vastux.local", "password": "anything123"})
     assert r.status_code == 404
 
 
@@ -380,10 +380,10 @@ def test_signup_and_reset_codes_are_not_interchangeable(client):
 
 def test_reset_signs_out_existing_sessions(client):
     _signup(client)
-    token = client.cookies.get("nexora_session")
+    token = client.cookies.get("vastux_session")
     _forgot(client)
     assert _reset(client, client.sent[-1][1]).status_code == 200
-    client.cookies.set("nexora_session", token)
+    client.cookies.set("vastux_session", token)
     assert client.get("/api/auth/me").status_code == 401
 
 
@@ -433,11 +433,11 @@ def test_change_password_needs_the_current_password(client):
 
 def test_change_password_signs_out_other_devices(client):
     _signup(client)
-    this_device = client.cookies.get("nexora_session")
+    this_device = client.cookies.get("vastux_session")
     other = TestClient(app)
     assert _login(other, "a@example.com", "correct horse").status_code == 200
     assert other.get("/api/auth/me").status_code == 200
-    client.cookies.set("nexora_session", this_device)
+    client.cookies.set("vastux_session", this_device)
     assert client.post("/api/auth/change-password", json={"currentPassword": "correct horse", "newPassword": "a brand new pw"}).status_code == 200
     assert other.get("/api/auth/me").status_code == 401
     assert client.get("/api/auth/me").status_code == 200

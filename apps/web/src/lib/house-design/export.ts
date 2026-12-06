@@ -22,7 +22,7 @@ export const RENDER_SIZES: RenderSize[] = [
 
 export function exportFileName(project: string, suffix: string): string {
   const slug = project.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "house";
-  return `nexora-${slug}-${suffix}`;
+  return `vastux-${slug}-${suffix}`;
 }
 
 /** Wavefront MTL for the materials a model uses. Colours and shininess only; OBJ has no good way to carry the rest. */
@@ -34,7 +34,7 @@ export function buildMtl(root: THREE.Object3D): string {
       seen.set(key, obj.material);
     }
   });
-  const lines: string[] = ["# NEXORA house materials"];
+  const lines: string[] = ["# VASTUX house materials"];
   for (const [name, m] of seen) {
     lines.push(`newmtl ${name}`);
     // Three keeps colours in linear space; MTL viewers expect the display values.
@@ -85,8 +85,8 @@ const manifest = (objects: SceneObject[]) => objects.map(({ id, kind, label, lev
 /** GLB or glTF. The model carries the chosen settings and its object list in its metadata, so they travel with it. */
 export async function exportGlb(liveScene: THREE.Object3D, options: Export3DOptions, baseName: string, design: HouseDesign, objects: SceneObject[] = [], format: "glb" | "gltf" = "glb"): Promise<void> {
   const root = prepareSceneForExport(liveScene, options);
-  root.userData.nexoraDesign = design;
-  root.userData.nexoraObjects = manifest(objects);
+  root.userData.vastuxDesign = design;
+  root.userData.vastuxObjects = manifest(objects);
   await exportSceneAsGLB(root, options, `${baseName}.${format}`, true, format === "gltf");
 }
 
@@ -99,7 +99,7 @@ export function buildDesignScene(plan: FloorPlan, design: HouseDesign): { root: 
   const units = plan.units === "m" ? 0.3048 : 1;
   const materials = new Map<string, PartMaterial>();
   const root = new THREE.Group();
-  root.name = "NEXORA_Designed_House";
+  root.name = "VASTUX_Designed_House";
   for (const mesh of syncMeshes(new Map(), model.prims).meshes.values()) {
     const own = objectFinish(design, mesh.object, mesh.part, hosts);
     const key = own ? mesh.key : mesh.part;
@@ -122,13 +122,13 @@ const SITE = new Set(["surroundings", "plot", "road", "sidewalk", "roadMark", "w
 async function variationGlb(plan: FloorPlan, variation: DesignVariation, options: Export3DOptions): Promise<Blob> {
   const { root, objects } = buildDesignScene(plan, variation.design);
   const clean = prepareSceneForExport(root, options);
-  clean.userData.nexoraDesign = variation.design;
-  clean.userData.nexoraObjects = manifest(objects);
+  clean.userData.vastuxDesign = variation.design;
+  clean.userData.vastuxObjects = manifest(objects);
   return exportSceneAsGLB(clean, options, undefined, true, false, false);
 }
 
 export async function exportVariation(plan: FloorPlan, variation: DesignVariation, options: Export3DOptions, project: string): Promise<void> {
-  triggerDownload(await variationGlb(plan, variation, options), exportFileName(project, `${exportFileName(variation.name, "house.glb").replace(/^nexora-/, "")}`));
+  triggerDownload(await variationGlb(plan, variation, options), exportFileName(project, `${exportFileName(variation.name, "house.glb").replace(/^vastux-/, "")}`));
 }
 
 /** One GLB per saved variation, zipped. */
@@ -136,13 +136,13 @@ export async function exportAllVariations(plan: FloorPlan, variations: DesignVar
   const files: Record<string, Uint8Array> = {};
   for (const variation of variations) {
     const blob = await variationGlb(plan, variation, options);
-    const name = exportFileName(variation.name, "house.glb").replace(/^nexora-/, "");
+    const name = exportFileName(variation.name, "house.glb").replace(/^vastux-/, "");
     files[name in files ? `${variation.id}-${name}` : name] = new Uint8Array(await blob.arrayBuffer());
   }
   triggerDownload(new Blob([zipSync(files, { level: 0 })], { type: "application/zip" }), exportFileName(project, "variations.zip"));
 }
 
-export const PROJECT_FORMAT = "nexora-house-design";
+export const PROJECT_FORMAT = "vastux-house-design";
 
 export type ProjectFile = { format: typeof PROJECT_FORMAT; version: 1; savedAt: string; planFingerprint: string; plan: FloorPlan; document: HouseDesignDocument };
 
@@ -152,11 +152,14 @@ export function exportProjectFile(plan: FloorPlan, document: HouseDesignDocument
   triggerDownload(new Blob([JSON.stringify(file)], { type: "application/json" }), exportFileName(project, "design.json"));
 }
 
-/** Null when the text is not a NEXORA design file. */
+/** Null when the text is not a VASTUX design file. */
 export function parseProjectFile(text: string): ProjectFile | null {
   try {
     const file = JSON.parse(text) as Partial<ProjectFile>;
-    return file.format === PROJECT_FORMAT && file.document && typeof file.planFingerprint === "string" ? (file as ProjectFile) : null;
+    const format = file.format as string | undefined;
+    return (format === PROJECT_FORMAT || format === "nexora-house-design") && file.document && typeof file.planFingerprint === "string"
+      ? (file as ProjectFile)
+      : null;
   } catch {
     return null;
   }

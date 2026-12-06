@@ -1,8 +1,8 @@
-# Render blueprint for the NEXORA API. The web app is deployed separately on Vercel.
+# Render blueprint for the VASTUX API. The web app is deployed separately on Vercel.
 # Secrets (sync: false) are entered in the Render dashboard, never committed.
 services:
   - type: web
-    name: nexora-api
+    name: vastux-api
     runtime: python
     rootDir: services/api
     plan: free
@@ -16,7 +16,7 @@ services:
         value: production
       - key: DATABASE_URL        # Neon connection string
         sync: false
-      - key: API_CORS_ORIGINS    # your Vercel URL, e.g. https://nexora.vercel.app
+      - key: API_CORS_ORIGINS    # your Vercel URL, e.g. https://vastux.vercel.app
         sync: false
       - key: AI_PROVIDER
         value: mock

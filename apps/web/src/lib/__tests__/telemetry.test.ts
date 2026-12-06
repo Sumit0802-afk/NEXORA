@@ -9,7 +9,7 @@ import {
   trackTelemetryEvent,
   getTelemetryEvents,
   captureDiagnostics,
-  NEXORA_VERSION,
+  VASTUX_VERSION,
 } from "../telemetry";
 
 describe("Telemetry & User Feedback System", () => {
@@ -64,7 +64,7 @@ describe("Telemetry & User Feedback System", () => {
 
   it("captures client diagnostics including app version and room count", () => {
     const diag = captureDiagnostics({ projectId: "test-home", roomCount: 8, units: "ft" });
-    expect(diag?.appVersion).toBe(NEXORA_VERSION);
+    expect(diag?.appVersion).toBe(VASTUX_VERSION);
     expect(diag?.roomCount).toBe(8);
     expect(diag?.projectId).toBe("test-home");
   });

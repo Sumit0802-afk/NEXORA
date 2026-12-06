@@ -40,7 +40,7 @@ def _fake_smtp(monkeypatch):
     monkeypatch.setattr(settings, "smtp_host", "smtp.example.com")
     monkeypatch.setattr(settings, "smtp_user", "me@example.com")
     monkeypatch.setattr(settings, "smtp_password", "pw")
-    monkeypatch.setattr(settings, "smtp_from", "NEXORA <me@example.com>")
+    monkeypatch.setattr(settings, "smtp_from", "VASTUX <me@example.com>")
     monkeypatch.setattr(settings, "allow_personal_smtp", False)
     monkeypatch.setattr(settings, "mail_from_address", "")
 
@@ -71,7 +71,7 @@ def test_email_is_multipart_with_themed_html_and_escaped_code(monkeypatch):
     monkeypatch.setattr(_Fake, "send_message", lambda self, msg, **kw: sent.append(msg))
     mailer.send_otp("a@b.com", "123456", 10, "reset")
     msg = sent[0]
-    assert msg["Subject"] == "Your NEXORA password reset code"
+    assert msg["Subject"] == "Your VASTUX password reset code"
     plain = msg.get_body(("plain",)).get_content()
     html = msg.get_body(("html",)).get_content()
     assert "123456" in plain and "10 minutes" in plain
@@ -90,10 +90,10 @@ def test_otp_html_escapes_markup():
 def test_picture_design_links_hosted_images_only_when_configured(monkeypatch):
     from app.core.email_templates import otp_email
     embedded = otp_email("123456", 10, "verify")[2]
-    full = otp_email("123456", 10, "verify", "https://nexora.example.com/email/")[2]
+    full = otp_email("123456", 10, "verify", "https://vastux.example.com/email/")[2]
     assert "<img" not in embedded and "cid:" not in embedded
     for name in ("trails-top.jpg", "trails-bottom.jpg"):
-        assert f"https://nexora.example.com/email/{name}" in full
+        assert f"https://vastux.example.com/email/{name}" in full
     assert "cid:" not in full
 
 
@@ -102,7 +102,7 @@ def test_inbox_preview_is_only_the_short_preheader():
     html = otp_email("123456", 10, "login")[2]
     body = html.split("<body", 1)[1]
     first_text = body.split(">", 2)[2].split("</div>", 1)[0]
-    assert first_text.startswith("Your sign-in code") and "NEXORA" not in first_text
+    assert first_text.startswith("Your sign-in code") and "VASTUX" not in first_text
 
 
 def _sent_messages(monkeypatch):
@@ -111,16 +111,16 @@ def _sent_messages(monkeypatch):
     return sent
 
 
-def test_sender_is_only_nexora_on_the_verified_domain_with_no_reply_to(monkeypatch):
-    monkeypatch.setattr(settings, "mail_from_address", "noreply@nexora-studio.in")
+def test_sender_is_only_vastux_on_the_verified_domain_with_no_reply_to(monkeypatch):
+    monkeypatch.setattr(settings, "mail_from_address", "noreply@vastux-studio.in")
     monkeypatch.setattr(settings, "smtp_user", "private.person@gmail.com")  # login only, must never reach a header
     sent = _sent_messages(monkeypatch)
     mailer.send_otp("a@example.com", "123456", 10)
     msg, kw = sent[0]
-    assert msg["From"] == "NEXORA <noreply@nexora-studio.in>"
+    assert msg["From"] == "VASTUX <noreply@vastux-studio.in>"
     assert msg["Reply-To"] is None and msg["Sender"] is None
-    assert kw["from_addr"] == "noreply@nexora-studio.in"  # envelope sender is the domain address too
-    assert "nexora-studio.in" in msg["Message-ID"]
+    assert kw["from_addr"] == "noreply@vastux-studio.in"  # envelope sender is the domain address too
+    assert "vastux-studio.in" in msg["Message-ID"]
     assert "gmail.com" not in msg.as_string()
 
 
@@ -143,12 +143,12 @@ def test_free_mail_sender_falls_back_to_log_in_development(monkeypatch, caplog):
 
 
 def test_support_message_goes_privately_to_the_inbox(monkeypatch):
-    monkeypatch.setattr(settings, "mail_from_address", "noreply@nexora-studio.in")
+    monkeypatch.setattr(settings, "mail_from_address", "noreply@vastux-studio.in")
     monkeypatch.setattr(settings, "support_inbox", "owner@gmail.com")
     sent = _sent_messages(monkeypatch)
     mailer.send_support("feedback", "Nice\r\nBcc: evil@x.com", "hello", reply_to="user@example.com")
     msg, kw = sent[0]
-    assert msg["To"] == "owner@gmail.com" and msg["From"] == "NEXORA <noreply@nexora-studio.in>"
+    assert msg["To"] == "owner@gmail.com" and msg["From"] == "VASTUX <noreply@vastux-studio.in>"
     assert msg["Reply-To"] == "user@example.com" and msg["Bcc"] is None
     assert "\n" not in msg["Subject"] and kw["to_addrs"] == ["owner@gmail.com"]
 
@@ -160,7 +160,7 @@ def test_support_requires_an_inbox(monkeypatch):
 
 
 def test_personal_mailbox_smtp_server_is_never_used_even_with_a_domain_sender(monkeypatch, caplog):
-    monkeypatch.setattr(settings, "mail_from_address", "noreply@nexora.com")
+    monkeypatch.setattr(settings, "mail_from_address", "noreply@vastux.com")
     monkeypatch.setattr(settings, "smtp_host", "smtp.gmail.com")
     monkeypatch.setattr(settings, "app_env", "development")
     sent = _sent_messages(monkeypatch)
@@ -174,21 +174,21 @@ def test_personal_mailbox_smtp_server_is_never_used_even_with_a_domain_sender(mo
 def test_personal_smtp_works_only_when_explicitly_allowed(monkeypatch):
     monkeypatch.setattr(settings, "smtp_host", "smtp.gmail.com")
     monkeypatch.setattr(settings, "mail_from_address", "")
-    monkeypatch.setattr(settings, "smtp_from", "NEXORA <me@gmail.com>")
+    monkeypatch.setattr(settings, "smtp_from", "VASTUX <me@gmail.com>")
     monkeypatch.setattr(settings, "allow_personal_smtp", True)
     sent = _sent_messages(monkeypatch)
     mailer.send_otp("a@example.com", "123456", 10)
-    assert sent[0][0]["From"] == "NEXORA <me@gmail.com>"
+    assert sent[0][0]["From"] == "VASTUX <me@gmail.com>"
 
 
 def test_smtp_from_needs_no_address_in_personal_mode(monkeypatch):
     monkeypatch.setattr(settings, "smtp_host", "smtp.gmail.com")
     monkeypatch.setattr(settings, "smtp_user", "me@gmail.com")
-    monkeypatch.setattr(settings, "smtp_from", "NEXORA")
+    monkeypatch.setattr(settings, "smtp_from", "VASTUX")
     monkeypatch.setattr(settings, "mail_from_address", "")
     monkeypatch.setattr(settings, "allow_personal_smtp", True)
     sent = _sent_messages(monkeypatch)
     mailer.send_otp("a@example.com", "123456", 10)
-    assert sent[0][0]["From"] == "NEXORA <me@gmail.com>"
+    assert sent[0][0]["From"] == "VASTUX <me@gmail.com>"
     monkeypatch.setattr(settings, "allow_personal_smtp", False)  # strict mode still needs a domain sender
     assert mailer.sender_address() is None

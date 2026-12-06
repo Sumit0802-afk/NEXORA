@@ -1,18 +1,18 @@
 <!-- Header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,50:5146A5,100:302A65&text=NEXORA&fontColor=ffffff&fontSize=80&fontAlignY=38&desc=Design%20homes%20you%20can%20walk%20through.%20One%20plan.%20Every%20view.&descAlignY=60&descSize=20&animation=fadeIn" alt="NEXORA — Design homes you can walk through" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,50:5146A5,100:302A65&text=VASTUX&fontColor=ffffff&fontSize=80&fontAlignY=38&desc=Design%20homes%20you%20can%20walk%20through.%20One%20plan.%20Every%20view.&descAlignY=60&descSize=20&animation=fadeIn" alt="VASTUX — Design homes you can walk through" width="100%" />
 </p>
 
 <!-- Typing SVG -->
 <p align="center">
-  <a href="https://nexorahome.vercel.app">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=800&color=5146A5&center=true&vCenter=true&repeat=true&width=820&height=50&lines=Draw+the+plan+once.+See+it+everywhere.;2D+floor+plans+%E2%86%92+3D+walkthrough+in+one+click;Stairs+that+really+reach+the+terrace;1%2C200%2B+checked+layouts+to+start+from;From+a+plot+of+land+to+a+home+you+can+walk+through" alt="NEXORA tagline" />
+  <a href="https://vastux.vercel.app">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=800&color=5146A5&center=true&vCenter=true&repeat=true&width=820&height=50&lines=Draw+the+plan+once.+See+it+everywhere.;2D+floor+plans+%E2%86%92+3D+walkthrough+in+one+click;Stairs+that+really+reach+the+terrace;1%2C200%2B+checked+layouts+to+start+from;From+a+plot+of+land+to+a+home+you+can+walk+through" alt="VASTUX tagline" />
   </a>
 </p>
 
 <!-- Buttons -->
 <p align="center">
-  <a href="https://nexorahome.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20Demo-302A65?style=for-the-badge&logo=vercel&logoColor=FFF4D6" alt="Live demo" /></a>&nbsp;
+  <a href="https://vastux.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20Demo-302A65?style=for-the-badge&logo=vercel&logoColor=FFF4D6" alt="Live demo" /></a>&nbsp;
   <a href="#-quick_start"><img src="https://img.shields.io/badge/%E2%9A%A1%20%20Quick%20Start-5146A5?style=for-the-badge&logoColor=white" alt="Quick start" /></a>&nbsp;
   <a href="#-features"><img src="https://img.shields.io/badge/%E2%9C%A8%20%20Features-8B7FE0?style=for-the-badge&logoColor=white" alt="Features" /></a>&nbsp;
   <a href="#-deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20%20Deploy-C9B8FF?style=for-the-badge&logoColor=1B1744" alt="Deploy" /></a>
@@ -74,7 +74,7 @@
 </blockquote>
 
 > [!IMPORTANT]
-> NEXORA produces **conceptual layouts**, not construction-ready drawings. Have qualified professionals check structure, local building rules, setbacks and services before building anything.
+> VASTUX produces **conceptual layouts**, not construction-ready drawings. Have qualified professionals check structure, local building rules, setbacks and services before building anything.
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:1B1744,35:5146A5,70:C9B8FF,100:FFF4D6" alt="" width="100%" />
@@ -282,7 +282,7 @@ DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/houseplan   # Neon's post
 
 # when hosted
 APP_ENV=production
-API_CORS_ORIGINS=              # your website, e.g. https://nexorahome.vercel.app
+API_CORS_ORIGINS=              # your website, e.g. https://vastux.vercel.app
 
 # email (see docs/EMAIL.md)
 SMTP_HOST=  SMTP_PORT=  SMTP_USER=  SMTP_PASSWORD=
@@ -313,7 +313,7 @@ flowchart LR
 ```
 
 ```text
-NEXORA/
+VASTUX/
 ├── apps/web/src/
 │   ├── app/                 pages: studio, 3D, sheets, library, photo, login, account
 │   ├── components/          editor · viewer · library · exterior · interior · export
@@ -408,7 +408,7 @@ Full plan in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 <details>
 <summary><b>Are the 1,200 designs real houses?</b></summary>
 <br>
-No. They are layouts generated and checked by NEXORA's layout engine, and they are labelled that way in the app.
+No. They are layouts generated and checked by VASTUX's layout engine, and they are labelled that way in the app.
 </details>
 
 <details>
