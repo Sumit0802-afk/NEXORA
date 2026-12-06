@@ -118,7 +118,7 @@ export function DesignedHouse({
   const marked = (mesh: ModelMesh) => (selection?.object ? mesh.object === selection.object : selection?.part === mesh.part && !mesh.object) || (highlight != null && mesh.object === highlight);
 
   return (
-    <group name="VASTUX_Designed_House">
+    <group name="NEXORA_Designed_House">
       {meshes.map((mesh) => {
         const { part, object } = mesh;
         const glass = part === "glass" || part === "railGlass" || part === "doorGlass";

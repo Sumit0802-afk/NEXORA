@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vastux-api"
+name = "nexora-api"
 version = "0.1.0"
-description = "FastAPI backend for VASTUX"
+description = "FastAPI backend for NEXORA"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115.0",

@@ -12,5 +12,5 @@ DEMO_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
 def ensure_demo_user(db: Session) -> None:
     user = db.get(User, DEMO_USER_ID)
     if user is None:
-        db.add(User(id=DEMO_USER_ID, email="demo@vastux.local", display_name="Demo"))
+        db.add(User(id=DEMO_USER_ID, email="demo@nexora.local", display_name="Demo"))
         db.commit()

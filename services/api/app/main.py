@@ -14,7 +14,7 @@ from app.db.seed import ensure_demo_user
 from app.domain.library import catalog
 
 app = FastAPI(
-    title="VASTUX API",
+    title="NEXORA API",
     version="0.1.0",
     description="API scaffold for conceptual floor-plan design. Not a construction approval service.",
 )

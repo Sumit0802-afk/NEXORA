@@ -118,7 +118,7 @@ describe("2D Architectural Floor Plan Export Engine", () => {
     expect(svg).toContain("</svg>");
     expect(svg).toContain("Living Room");
     expect(svg).toContain("Kitchen");
-    expect(svg).toContain("VASTUX ARCHITECTURAL STUDIO");
+    expect(svg).toContain("NEXORA ARCHITECTURAL STUDIO");
     expect(svg).toContain("GROUND FLOOR PLAN");
     expect(svg).toContain("N"); // North arrow
     expect(svg).toContain("30.0 ft"); // Dimension text

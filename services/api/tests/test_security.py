@@ -41,7 +41,7 @@ def _user(Session, name, verified=True, expires=7):
         db.flush()
         db.add(AuthSession(user_id=user.id, token_hash=hash_token(token), expires_at=now + timedelta(days=expires)))
         db.commit()
-    return {"Cookie": f"vastux_session={token}"}
+    return {"Cookie": f"nexora_session={token}"}
 
 
 def test_routes_refuse_without_a_session(env):

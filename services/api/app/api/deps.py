@@ -9,7 +9,7 @@ from app.core.security import hash_token
 from app.db.models import AuthSession, User
 from app.db.session import get_db
 
-SESSION_COOKIE = "vastux_session"
+SESSION_COOKIE = "nexora_session"
 SESSION_DAYS = 14
 _UNSAFE = {"POST", "PUT", "PATCH", "DELETE"}
 

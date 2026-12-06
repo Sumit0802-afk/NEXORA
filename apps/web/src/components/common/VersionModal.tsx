@@ -2,7 +2,7 @@
 
 import { X, Sparkles, CheckCircle2, ShieldAlert, ArrowRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { VASTUX_VERSION } from "@/lib/telemetry";
+import { NEXORA_VERSION } from "@/lib/telemetry";
 
 export interface VersionModalProps {
   isOpen: boolean;
@@ -23,9 +23,9 @@ export function VersionModal({ isOpen, onClose }: VersionModalProps) {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">VASTUX Studio</h2>
+                <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">NEXORA Studio</h2>
                 <span className="text-[11px] font-mono font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded">
-                  {VASTUX_VERSION}
+                  {NEXORA_VERSION}
                 </span>
               </div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">Architectural Floor Plan & 3D Building Studio</p>
@@ -88,7 +88,7 @@ export function VersionModal({ isOpen, onClose }: VersionModalProps) {
           <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-300 text-[11px] leading-relaxed flex items-start gap-2">
             <ShieldAlert size={14} className="shrink-0 mt-0.5 text-amber-600" />
             <span>
-              <strong>Disclaimer:</strong> VASTUX Studio provides architectural design and conceptual coordination aids. All drawings, structural calculations, and building layouts must be reviewed and certified by a licensed professional architect or structural engineer prior to construction.
+              <strong>Disclaimer:</strong> NEXORA Studio provides architectural design and conceptual coordination aids. All drawings, structural calculations, and building layouts must be reviewed and certified by a licensed professional architect or structural engineer prior to construction.
             </span>
           </div>
         </div>

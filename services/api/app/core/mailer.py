@@ -1,8 +1,8 @@
 """Outgoing email: verification/sign-in/reset codes and private forwarding of support messages.
 
 Sender identity
-- Every message is sent as "VASTUX <MAIL_FROM_ADDRESS>" where the address is on the project's own verified domain
-  (e.g. noreply@yourdomain.com). The display name is always just "VASTUX".
+- Every message is sent as "NEXORA <MAIL_FROM_ADDRESS>" where the address is on the project's own verified domain
+  (e.g. noreply@yourdomain.com). The display name is always just "NEXORA".
 - A free-mail address (gmail.com, outlook.com, ...) is refused as sender: those providers rewrite the From header to
   the logged-in mailbox, which would expose a personal address. No Reply-To is set on system email.
 - The envelope sender and Message-ID use the same domain, so no personal address or machine name leaks in headers.
@@ -21,15 +21,15 @@ from email.utils import formataddr, make_msgid, parseaddr
 from app.core.config import settings
 from app.core.email_templates import otp_email
 
-log = logging.getLogger("vastux.mailer")
+log = logging.getLogger("nexora.mailer")
 
-SENDER_NAME = "VASTUX"
+SENDER_NAME = "NEXORA"
 FREE_MAIL_DOMAINS = {
     "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "msn.com", "yahoo.com", "yahoo.in",
     "ymail.com", "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com", "gmx.com", "zoho.com", "mail.com",
 }
 
-# Consumer mailbox servers rewrite the From header to the logged-in personal account, so they can never send as VASTUX.
+# Consumer mailbox servers rewrite the From header to the logged-in personal account, so they can never send as NEXORA.
 CONSUMER_SMTP_HOSTS = ("smtp.gmail.com", "smtp.googlemail.com", "smtp-mail.outlook.com", "smtp.office365.com", "smtp.live.com", "smtp.mail.yahoo.com", "smtp.mail.me.com", "smtp.aol.com")
 
 SETUP_HINT = (
@@ -130,7 +130,7 @@ def send_support(kind: str, subject: str, body: str, reply_to: str | None = None
     if not from_addr:
         log.warning("[dev mailer] support %s message (not sent, no sender configured): %s", kind, _clean(subject))
         return
-    msg = _new_message(inbox, f"[VASTUX {kind}] {subject}", from_addr)
+    msg = _new_message(inbox, f"[NEXORA {kind}] {subject}", from_addr)
     if reply_to:
         msg["Reply-To"] = reply_to
     msg.set_content(body)

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, use } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { BrandLogo } from "@/components/common/BrandLogo";
 import {
   ArrowLeft,
   Download,
@@ -106,7 +106,7 @@ export default function ProfessionalDrawingSheetPage({ params: routeParams }: { 
   // Export handlers
   const handleExportCurrentSvg = () => {
     const blob = new Blob([currentSheetSvg], { type: "image/svg+xml;charset=utf-8" });
-    triggerDownload(blob, `vastux-${params.projectId}-${activeSheet}-sheet.svg`);
+    triggerDownload(blob, `nexora-${params.projectId}-${activeSheet}-sheet.svg`);
     setStatusMsg("Downloaded vector SVG sheet");
   };
 
@@ -133,7 +133,7 @@ export default function ProfessionalDrawingSheetPage({ params: routeParams }: { 
         URL.revokeObjectURL(url);
 
         const link = document.createElement("a");
-        link.download = `vastux-${params.projectId}-${activeSheet}-sheet.png`;
+        link.download = `nexora-${params.projectId}-${activeSheet}-sheet.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
         setStatusMsg("Downloaded 3000px high-res PNG sheet");
@@ -154,7 +154,7 @@ export default function ProfessionalDrawingSheetPage({ params: routeParams }: { 
         plan,
         sheetMeta,
         paperFormat as "a3" | "a4",
-        `vastux-${params.projectId}-complete-drawing-book.pdf`
+        `nexora-${params.projectId}-complete-drawing-book.pdf`
       );
       setStatusMsg("Exported complete multi-page architectural drawing book (PDF)");
     } catch (err) {
@@ -170,7 +170,7 @@ export default function ProfessionalDrawingSheetPage({ params: routeParams }: { 
       <header className="topbar no-print" style={{ background: "var(--c-1D1A3F, #1D1A3F)", color: "var(--c-FFFFFF, #FFFFFF)", padding: "10px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid var(--c-36325E, #36325E)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <Link href={`/studio/${params.projectId}`} className="brand" style={{ display: "flex", alignItems: "center" }}>
-            <BrandLogo variant="sheet" priority />
+            <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text" style={{ filter: "brightness(0) invert(1)", height: 24, width: "auto" }} />
           </Link>
           <span style={{ color: "var(--c-7A759E, #7A759E)" }}>|</span>
           <div style={{ fontSize: 13, fontWeight: 600, color: "var(--c-E0DCF5, #E0DCF5)" }}>

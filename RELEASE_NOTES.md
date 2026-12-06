@@ -1,4 +1,4 @@
-# VASTUX Studio — v1.0.0-Beta.1 Release Notes
+# NEXORA Studio — v1.0.0-Beta.1 Release Notes
 
 **Architectural Floor Plan & 3D Building Studio**  
 *Release Date: October 2026*
@@ -6,7 +6,7 @@
 ---
 
 ## 1. Release Overview
-VASTUX Studio v1.0.0-beta.1 delivers an end-to-end architectural design, 3D visualization, structural planning, and professional drawing documentation platform. Built on Next.js 14, Three.js, React-Konva, and Zod schemas, VASTUX provides synchronized 2D/3D editing with zero artificial mockups or placeholder workflows.
+NEXORA Studio v1.0.0-beta.1 delivers an end-to-end architectural design, 3D visualization, structural planning, and professional drawing documentation platform. Built on Next.js 14, Three.js, React-Konva, and Zod schemas, NEXORA provides synchronized 2D/3D editing with zero artificial mockups or placeholder workflows.
 
 ---
 

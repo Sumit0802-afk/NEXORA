@@ -16,19 +16,19 @@ from html import escape
 
 _COPY = {
     "verify": {
-        "subject": "Your VASTUX verification code",
+        "subject": "Your NEXORA verification code",
         "preheader": "Your verification code",
         "title": "Verify your email",
-        "intro": "Welcome to VASTUX. Use the OTP below to verify your email and finish creating your account.",
+        "intro": "Welcome to NEXORA. Use the OTP below to verify your email and finish creating your account.",
     },
     "login": {
-        "subject": "Your VASTUX sign-in code",
+        "subject": "Your NEXORA sign-in code",
         "preheader": "Your sign-in code",
         "title": "Confirm it’s you",
-        "intro": "Someone entered your password to sign in to VASTUX. Use the OTP below to continue.",
+        "intro": "Someone entered your password to sign in to NEXORA. Use the OTP below to continue.",
     },
     "reset": {
-        "subject": "Your VASTUX password reset code",
+        "subject": "Your NEXORA password reset code",
         "preheader": "Your password reset code",
         "title": "Reset your password",
         "intro": "We received a request to reset your password. Use the OTP below to choose a new one.",
@@ -82,8 +82,8 @@ def otp_email(code: str, minutes: int, purpose: str = "verify", asset_base: str 
     text = (
         f"{c['title']}\n\n{c['intro']}\n\nYour OTP: {code}\n\n"
         f"This code is valid for {minutes} minutes and can be used once.\n"
-        "Never share this code with anyone. VASTUX will never ask you for it.\n"
-        "If you did not request this, you can safely ignore this email.\n\n— VASTUX"
+        "Never share this code with anyone. NEXORA will never ask you for it.\n"
+        "If you did not request this, you can safely ignore this email.\n\n— NEXORA"
     )
 
     html = f"""<!doctype html>
@@ -130,7 +130,7 @@ body,table,td{{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}}
 {_rule("in", "30%")}
 <td align="center" valign="middle" style="padding:0 10px;">
 <div style="font-family:{FONT};font-size:34px;line-height:26px;font-weight:200;color:{CREAM};">&#8896;</div>
-<div class="nx-brand" style="margin-top:6px;font-family:{FONT};font-size:26px;font-weight:300;letter-spacing:.34em;color:{CREAM};padding-left:.34em;">VASTUX</div>
+<div class="nx-brand" style="margin-top:6px;font-family:{FONT};font-size:26px;font-weight:300;letter-spacing:.34em;color:{CREAM};padding-left:.34em;">NEXORA</div>
 </td>
 {_rule("out", "30%")}
 </tr></table>
@@ -162,7 +162,7 @@ body,table,td{{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}}
 </td></tr>
 
 <tr><td class="nx-pad nx-rise nx-d3" align="center" style="padding:24px 28px 26px;font-family:{FONT};{bottom_bg}">
-<div style="font-size:15px;line-height:1.5;color:{CREAM};"><span style="color:{GOLD};">&#10003;</span>&nbsp; Never share this code with anyone. VASTUX will never ask you for it.</div>
+<div style="font-size:15px;line-height:1.5;color:{CREAM};"><span style="color:{GOLD};">&#10003;</span>&nbsp; Never share this code with anyone. NEXORA will never ask you for it.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;"><tr>
 {_rule("in", "10%")}
 <td align="center" style="padding:0 10px;font-size:13px;line-height:1.5;color:#A59B86;">If you didn’t request it, you can safely ignore this email.</td>

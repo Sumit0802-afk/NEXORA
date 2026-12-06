@@ -23,7 +23,7 @@ export class ApiError extends Error {
 }
 
 /** Fired when any request comes back 401, so the app can return to the login screen. */
-export const UNAUTHORIZED_EVENT = "vastux:unauthorized";
+export const UNAUTHORIZED_EVENT = "nexora:unauthorized";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
@@ -35,7 +35,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { "Content-Type": "application/json", ...init?.headers },
     });
   } catch {
-    throw new ApiError("Could not reach the VASTUX API. Is the backend running?");
+    throw new ApiError("Could not reach the NEXORA API. Is the backend running?");
   }
   if (res.status === 401 && !path.startsWith("/auth/login") && typeof window !== "undefined") {
     window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));

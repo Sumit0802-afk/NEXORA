@@ -42,7 +42,7 @@ export const DEFAULT_SHEET_META: DrawingSheetMeta = {
   projectNumber: "NX-2026-01",
   date: new Date().toISOString().split("T")[0],
   scale: "1:100",
-  drawnBy: "VASTUX STUDIO",
+  drawnBy: "NEXORA STUDIO",
   checkedBy: "ARCHITECTURAL DESK",
   revision: "REV-01",
   notes: [
@@ -615,7 +615,7 @@ export function wrapWithArchitecturalSheetBorder(
         <line x1="${tbW * 0.82}" y1="0" x2="${tbW * 0.82}" y2="${tbHeight}" stroke="#3D385E" stroke-width="1.2" />
 
         <!-- Col 1: Studio & Project Branding -->
-        <text x="14" y="22" font-size="14" font-weight="900" fill="#1D1A3F" letter-spacing="1.5">VASTUX ARCHITECTURAL STUDIO</text>
+        <text x="14" y="22" font-size="14" font-weight="900" fill="#1D1A3F" letter-spacing="1.5">NEXORA ARCHITECTURAL STUDIO</text>
         <text x="14" y="40" font-size="10" font-weight="700" fill="#5146A5">PROJECT: ${meta.projectName.toUpperCase()}</text>
         <text x="14" y="56" font-size="8.5" fill="#6B668B">CLIENT: ${meta.clientName.toUpperCase()} · NO: ${meta.projectNumber}</text>
 
@@ -710,7 +710,7 @@ export async function exportMultiPageDrawingBookPdf(
     await renderSvgOntoPdfPage(doc, svgString, paper.widthMm, paper.heightMm);
   }
 
-  const fname = filename || `vastux-${plan.projectId || "project"}-complete-drawing-book.pdf`;
+  const fname = filename || `nexora-${plan.projectId || "project"}-complete-drawing-book.pdf`;
   doc.save(fname);
 }
 

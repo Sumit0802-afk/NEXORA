@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, use } from "react";
@@ -53,8 +54,7 @@ import { StructuralPlanningModal } from "@/components/structural/StructuralPlann
 import { FeedbackModal } from "@/components/feedback/FeedbackModal";
 import { VersionModal } from "@/components/common/VersionModal";
 import { StudioErrorBoundary } from "@/components/common/StudioErrorBoundary";
-import { BrandLogo } from "@/components/common/BrandLogo";
-import { VASTUX_VERSION } from "@/lib/telemetry";
+import { NEXORA_VERSION } from "@/lib/telemetry";
 import { createProject, saveDesign } from "@/lib/api";
 import { usePlanContext } from "./plan-context";
 import { polygonArea, polygonPerimeter } from "@/lib/geometry";
@@ -168,7 +168,7 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      const stored = localStorage.getItem(`vastux_versions_${params.projectId}`) ?? localStorage.getItem(`nexora_versions_${params.projectId}`);
+      const stored = localStorage.getItem(`nexora_versions_${params.projectId}`);
       if (stored) {
         setSavedVersions(JSON.parse(stored));
       }
@@ -181,7 +181,7 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
     setSavedVersions(versions);
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem(`vastux_versions_${params.projectId}`, JSON.stringify(versions));
+        localStorage.setItem(`nexora_versions_${params.projectId}`, JSON.stringify(versions));
       } catch {
         // ignore storage errors
       }
@@ -936,7 +936,7 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
       <main className="app-shell">
         <header className="topbar">
           <Link href="/" className="brand">
-            <BrandLogo variant="header" />
+            <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text" />
           </Link>
         </header>
         <div className="error-state" style={{ margin: 40 }}>
@@ -953,7 +953,7 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
       <main className="app-shell">
         <header className="topbar">
           <Link href="/" className="brand">
-            <BrandLogo variant="header" />
+            <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text" />
           </Link>
         </header>
         <div style={{ padding: 40 }} className="muted">Loading project…</div>
@@ -1037,10 +1037,10 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
           <button
             className="button"
             onClick={() => setShowAppVersionModal(true)}
-            title="VASTUX Studio Beta Release Notes"
+            title="NEXORA Studio Beta Release Notes"
             style={{ padding: "4px 8px", fontSize: 11, fontFamily: "monospace" }}
           >
-            {VASTUX_VERSION}
+            {NEXORA_VERSION}
           </button>
           <button className="button" onClick={handleRestoreOriginal} title="Reset to initial layout">
             <RotateCcw size={14} /> Reset
@@ -1636,13 +1636,13 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
 
       {/* Version History Modal */}
       {showVersionModal && (
-        <div className="vastux-modal-overlay">
-          <div className="vastux-modal-card">
-            <div className="vastux-modal-header">
+        <div className="nexora-modal-overlay">
+          <div className="nexora-modal-card">
+            <div className="nexora-modal-header">
               <h3>Design Version History</h3>
               <button className="icon-button" onClick={() => setShowVersionModal(false)}><X size={16} /></button>
             </div>
-            <div className="vastux-modal-body">
+            <div className="nexora-modal-body">
               <div style={{ marginBottom: 18 }}>
                 <p style={{ fontSize: 13, color: "var(--c-47406E, #47406E)", margin: "0 0 8px", fontWeight: 600 }}>
                   Save Current Design Version
@@ -1694,7 +1694,7 @@ export default function StudioPage({ params: routeParams }: { params: Promise<{ 
                 ))
               )}
             </div>
-            <div className="vastux-modal-footer">
+            <div className="nexora-modal-footer">
               <button className="button" onClick={() => setShowVersionModal(false)}>Close</button>
             </div>
           </div>

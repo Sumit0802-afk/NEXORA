@@ -27,7 +27,7 @@ import {
   updateFeedbackStatus,
   clearAllFeedback,
   getTelemetryEvents,
-  VASTUX_VERSION,
+  NEXORA_VERSION,
   type UserFeedback,
   type TelemetryEvent,
 } from "@/lib/telemetry";
@@ -56,7 +56,7 @@ export default function AdminFeedbackDashboard() {
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     // Simple admin passkey for development/beta protection
-    if (passkeyInput === "vastux2026" || passkeyInput === "admin" || passkeyInput === "beta") {
+    if (passkeyInput === "nexora2026" || passkeyInput === "admin" || passkeyInput === "beta") {
       setIsUnlocked(true);
       setPasskeyError(false);
     } else {
@@ -82,7 +82,7 @@ export default function AdminFeedbackDashboard() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `vastux-beta-feedback-${new Date().toISOString().split("T")[0]}.json`;
+    a.download = `nexora-beta-feedback-${new Date().toISOString().split("T")[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -118,9 +118,9 @@ export default function AdminFeedbackDashboard() {
           <span className="text-zinc-300 dark:text-zinc-700">|</span>
           <div className="flex items-center gap-2">
             <Shield size={16} className="text-indigo-600" />
-            <h1 className="text-sm font-bold">VASTUX Beta Telemetry & Feedback Administration</h1>
+            <h1 className="text-sm font-bold">NEXORA Beta Telemetry & Feedback Administration</h1>
             <span className="text-[10px] font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-500 px-1.5 py-0.5 rounded">
-              {VASTUX_VERSION}
+              {NEXORA_VERSION}
             </span>
           </div>
         </div>
@@ -162,13 +162,13 @@ export default function AdminFeedbackDashboard() {
                 type="password"
                 value={passkeyInput}
                 onChange={(e) => setPasskeyInput(e.target.value)}
-                placeholder="Passkey (default: vastux2026)"
+                placeholder="Passkey (default: nexora2026)"
                 className="w-full px-3 py-2 text-xs rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-center"
                 autoFocus
               />
               {passkeyError && (
                 <div className="text-[11px] text-rose-600 font-semibold">
-                  Incorrect passkey. (Hint: use &quot;vastux2026&quot; or &quot;beta&quot;)
+                  Incorrect passkey. (Hint: use &quot;nexora2026&quot; or &quot;beta&quot;)
                 </div>
               )}
               <button

@@ -36,7 +36,7 @@ export function prepareSceneForExport(
   options: Export3DOptions = {}
 ): THREE.Group {
   const root = new THREE.Group();
-  root.name = "VASTUX_House_Model";
+  root.name = "NEXORA_House_Model";
 
   // Traverse children and copy real architectural geometry
   liveScene.traverse((obj) => {
@@ -101,7 +101,7 @@ export function buildStandaloneThreeScene(
   options: Export3DOptions = {}
 ): THREE.Group {
   const root = new THREE.Group();
-  root.name = `VASTUX_${plan.projectId || "House"}_Model`;
+  root.name = `NEXORA_${plan.projectId || "House"}_Model`;
 
   const topLevel = options.scope === "single" ? options.levelIndex : undefined;
   const geometry = buildSceneGeometry(plan, topLevel);
@@ -271,7 +271,7 @@ export async function exportSceneAsGLB(
               ? new Blob([gltf], { type: "model/gltf-binary" })
               : new Blob([JSON.stringify(gltf, null, 2)], { type: "application/json" });
 
-          const fname = filename || `vastux-${options.projectName || "house-model"}.glb`;
+          const fname = filename || `nexora-${options.projectName || "house-model"}.glb`;
           if (download) triggerDownload(blob, fname);
           resolve(blob);
         } catch (err) {
@@ -300,7 +300,7 @@ export async function exportSceneAsOBJ(
   const exporter = new OBJExporter();
   const result = exporter.parse(objectToExport);
   const blob = new Blob([result], { type: "text/plain;charset=utf-8" });
-  const fname = filename || `vastux-${options.projectName || "house-model"}.obj`;
+  const fname = filename || `nexora-${options.projectName || "house-model"}.obj`;
   triggerDownload(blob, fname);
   return result;
 }
@@ -312,6 +312,6 @@ export function capture3DScreenshot(
 ): string | null {
   if (!renderer) return null;
   const dataUrl = renderer.domElement.toDataURL("image/png");
-  triggerDownload(dataUrl, filename || "vastux-house-3d-view.png");
+  triggerDownload(dataUrl, filename || "nexora-house-3d-view.png");
   return dataUrl;
 }

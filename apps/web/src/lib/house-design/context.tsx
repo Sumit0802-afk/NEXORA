@@ -65,7 +65,7 @@ type Value = {
 
 const HouseDesignContext = createContext<Value | null>(null);
 
-const localKey = (projectId: string) => `vastux:house-design:${projectId}`;
+const localKey = (projectId: string) => `nexora:house-design:${projectId}`;
 const uid = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
 function withRevision(doc: HouseDesignDocument, label: string): HouseDesignDocument {

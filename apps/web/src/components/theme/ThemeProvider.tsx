@@ -6,7 +6,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
-export const THEME_KEY = "vastux.theme";
+export const THEME_KEY = "nexora.theme";
 
 /** Runs in <head> before first paint so the page never flashes the wrong theme. Keep in sync with resolve(). */
 export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"light";var d=p==="dark"||(p==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){}})();`;

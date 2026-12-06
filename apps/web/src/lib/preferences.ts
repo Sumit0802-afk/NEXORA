@@ -1,6 +1,6 @@
 export type Units = "ft" | "m";
 
-const UNITS_KEY = "vastux.defaultUnits";
+const UNITS_KEY = "nexora.defaultUnits";
 
 /** Default measurement unit for new designs (stored in this browser). */
 export function getDefaultUnits(): Units {

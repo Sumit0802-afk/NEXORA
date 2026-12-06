@@ -12,7 +12,6 @@ import {
 import { ApiError, deleteProject, duplicateProject, listProjects, renameProject, type ProjectSummary } from "@/lib/api";
 import { formatRelativeTime } from "@/lib/format";
 import { AccountMenu } from "@/components/auth/AccountMenu";
-import { BrandLogo } from "@/components/common/BrandLogo";
 
 type LoadState = "loading" | "ready" | "error";
 type SortOrder = "updated" | "name" | "created";
@@ -225,8 +224,8 @@ export default function HomePage() {
 
         {/* ── Topbar ── */}
         <header className="workspace-topbar">
-          <Link href="/" className="wordmark" aria-label="VASTUX home">
-            <BrandLogo variant="header" priority />
+          <Link href="/" className="wordmark">
+            <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text" priority />
           </Link>
           <button className="topbar-center">
             <span className="workspace-dot" />
@@ -350,7 +349,7 @@ export default function HomePage() {
               <div className="section-header">
                 <div>
                   <h2>Recent projects</h2>
-                  <p>Your saved designs, pulled live from the VASTUX API.</p>
+                  <p>Your saved designs, pulled live from the NEXORA API.</p>
                 </div>
                 <div className="section-header-actions">
                   {state === "ready" && projects.length > 1 && (

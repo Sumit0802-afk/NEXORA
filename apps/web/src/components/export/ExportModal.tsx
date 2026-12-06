@@ -94,7 +94,7 @@ export function ExportModal({
             projectName,
             units: plan.units,
           },
-          `vastux-${projectName}-${isAll ? `floor-${lv + 1}` : "floorplan"}.png`
+          `nexora-${projectName}-${isAll ? `floor-${lv + 1}` : "floorplan"}.png`
         );
       }
       setSuccessMsg(
@@ -129,7 +129,7 @@ export function ExportModal({
           projectName,
           units: plan.units,
         },
-        `vastux-${projectName}-architectural-sheet.pdf`
+        `nexora-${projectName}-architectural-sheet.pdf`
       );
       setSuccessMsg(`Generated printable architectural PDF (${isAll ? "All Floors" : floorName(Number(selectedFloor))})`);
     } catch (err) {
@@ -160,7 +160,7 @@ export function ExportModal({
             projectName,
             units: plan.units,
           },
-          `vastux-${projectName}-floor-${lv + 1}.svg`
+          `nexora-${projectName}-floor-${lv + 1}.svg`
         );
       });
       setSuccessMsg(
@@ -195,7 +195,7 @@ export function ExportModal({
           includeRoof,
           projectName,
         },
-        `vastux-${projectName}-model.glb`
+        `nexora-${projectName}-model.glb`
       );
       setSuccessMsg("Downloaded binary 3D model (.GLB) with materials & geometry");
     } catch (err) {
@@ -224,7 +224,7 @@ export function ExportModal({
           includeRoof,
           projectName,
         },
-        `vastux-${projectName}-model.obj`
+        `nexora-${projectName}-model.obj`
       );
       setSuccessMsg("Downloaded Wavefront 3D mesh (.OBJ)");
     } catch (err) {
@@ -243,7 +243,7 @@ export function ExportModal({
       if (!renderer) {
         throw new Error("3D viewer is not currently active. Open the 3D viewer to take a live viewport screenshot.");
       }
-      const data = capture3DScreenshot(renderer, `vastux-${projectName}-3d-view.png`);
+      const data = capture3DScreenshot(renderer, `nexora-${projectName}-3d-view.png`);
       if (!data) throw new Error("Could not capture 3D viewport canvas");
       setSuccessMsg("Captured high-resolution 3D screenshot");
     } catch (err) {

@@ -1,23 +1,23 @@
-# VASTUX email setup
+# NEXORA email setup
 
-VASTUX sends two kinds of email:
+NEXORA sends two kinds of email:
 
 | Mail | From | To |
 | --- | --- | --- |
-| Verification, sign-in and password-reset codes | `VASTUX <noreply@yourdomain.com>` | the user |
-| Feedback / contact / support messages | `VASTUX <noreply@yourdomain.com>` | your private inbox (`SUPPORT_INBOX`) |
+| Verification, sign-in and password-reset codes | `NEXORA <noreply@yourdomain.com>` | the user |
+| Feedback / contact / support messages | `NEXORA <noreply@yourdomain.com>` | your private inbox (`SUPPORT_INBOX`) |
 
-Recipients only ever see the name **VASTUX** and your domain address. No personal address appears in headers, the web
+Recipients only ever see the name **NEXORA** and your domain address. No personal address appears in headers, the web
 app or any API response, and system email has no `Reply-To`. Support messages carry the *submitter's* address as
 `Reply-To` (only if they typed one), so you can answer them straight from your inbox.
 
 ## What you must set up (nothing here can be invented for you)
 
-1. **A domain you own** (e.g. `vastux-studio.in`).
+1. **A domain you own** (e.g. `nexora-studio.in`).
 2. **A transactional email provider** that can send for that domain: Amazon SES, Brevo, Postmark, Mailgun, Resend,
    Zoho ZeptoMail, or Google Workspace / Microsoft 365 on your own domain. Free consumer mailboxes (gmail.com,
    outlook.com, yahoo.com …) will **not** work as the sender: they rewrite the From address to the personal account,
-   and VASTUX refuses them on purpose.
+   and NEXORA refuses them on purpose.
 3. **DNS records** (your provider shows the exact values after you add the domain):
 
    | Record | Host | Value (example) | Purpose |
