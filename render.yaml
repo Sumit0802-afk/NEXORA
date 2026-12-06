@@ -30,5 +30,7 @@ services:
         sync: false
       - key: SMTP_PASSWORD
         sync: false
-      - key: MAIL_FROM_ADDRESS   # noreply@your-verified-domain
+      - key: MAIL_FROM_ADDRESS   # appsupport.deskk@gmail.com (or noreply@your-verified-domain)
+        sync: false
+      - key: ALLOW_PERSONAL_SMTP # set "true" when sending via Gmail SMTP
         sync: false
