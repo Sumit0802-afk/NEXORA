@@ -9,6 +9,7 @@ import { safeNext } from "@/lib/auth-redirect";
 import { cleanCode, validateAuth, validateCode, validateReset, type AuthFieldErrors, type AuthMode, type ResetErrors } from "@/lib/auth-validation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { SwingHeading } from "@/components/auth/SwingHeading";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { ThemeIconButton } from "@/components/theme/ThemeProvider";
 
 const COPY: Record<AuthMode, { title: string; sub: string; submit: string; busy: string }> = {
@@ -262,7 +263,7 @@ function LoginForm() {
       <div className="auth-card">
         <aside className="auth-brand" onPointerMove={tilt} onPointerLeave={resetTilt}>
           <Image className="auth-photo" src="/images/login-house.jpg" alt="" fill sizes="(max-width: 760px) 640px, 900px" quality={90} priority />
-          <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="auth-wordmark" priority />
+          <BrandLogo variant="auth" className="auth-wordmark" priority />
           <div className="auth-brand-copy">
             <p className="auth-welcome">Welcome to</p>
             <SwingHeading tag="h2">Design homes you can walk through.</SwingHeading>

@@ -185,7 +185,7 @@ export function ReferencePanel({ plan, projectId, onOpenGallery, applying, onApp
       {shownError && <p className="hd-error" role="alert"><AlertTriangle size={14} /> {shownError}</p>}
 
       {hasUpload && deepAvailable && (
-        <Toggle label="Detailed reading" checked={deep} onChange={setDeep} hint="Sends small copies of these photos to the NEXORA server for finer roof and window recognition. Without this, the photos stay on your device." />
+        <Toggle label="Detailed reading" checked={deep} onChange={setDeep} hint="Sends small copies of these photos to the VASTUX server for finer roof and window recognition. Without this, the photos stay on your device." />
       )}
 
       {views.length > 0 && !busy && (

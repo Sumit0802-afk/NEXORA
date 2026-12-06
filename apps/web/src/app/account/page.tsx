@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { ApiError, changePassword } from "@/lib/api";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { getDefaultUnits, setDefaultUnits, type Units } from "@/lib/preferences";
 import { ThemeSwitch } from "@/components/theme/ThemeProvider";
 
@@ -118,7 +118,7 @@ export default function AccountPage() {
     <main className="acct-page">
       <header className="acct-top">
         <Link href="/" className="acct-back"><ArrowLeft size={16} /> Back to workspace</Link>
-        <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="acct-wordmark" priority />
+        <BrandLogo variant="account" priority />
       </header>
 
       <div className="acct-wrap">
@@ -186,7 +186,7 @@ export default function AccountPage() {
 
         <section className="acct-card" aria-labelledby="acct-security">
           <h2 id="acct-security">Security</h2>
-          <p className="acct-note">Sign out of NEXORA on every phone and computer, including this one.</p>
+          <p className="acct-note">Sign out of VASTUX on every phone and computer, including this one.</p>
           <Message notice={securityNotice} />
           <button type="button" className="auth-switch acct-btn" onClick={everywhere} disabled={everywhereBusy}>
             {everywhereBusy ? "Signing out…" : "Sign out of all devices"}

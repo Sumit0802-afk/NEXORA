@@ -27,7 +27,7 @@ export class StudioErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error("NEXORA Studio Viewport Error:", error, errorInfo);
+    console.error("VASTUX Studio Viewport Error:", error, errorInfo);
   }
 
   handleReport = async () => {

@@ -24,7 +24,7 @@ export function BoundaryWalls({ plan }: { plan: FloorPlan }) {
   useEffect(() => () => meshes.forEach((m) => m.geometry.dispose()), [meshes]);
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
   return (
-    <group name="NEXORA_Boundary_Wall">
+    <group name="VASTUX_Boundary_Wall">
       {meshes.map((m) => (
         <mesh key={m.key} name={`Boundary ${m.part} [${m.object}]`} userData={{ part: m.part, object: m.object, site: true }} geometry={m.geometry} material={materials.get(m.part)} castShadow receiveShadow />
       ))}

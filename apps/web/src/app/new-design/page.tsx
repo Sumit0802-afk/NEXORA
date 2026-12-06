@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ApiError, createProject, generateLayouts, getAiStatus, saveDesign, type AiStatus, type LayoutCandidate, type LayoutResult } from "@/lib/api";
 import { PlanThumbnail } from "@/components/plan/PlanThumbnail";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import { floorShortName, floorsLabel } from "@/lib/floors";
 
 const ROOM_LABELS: Record<string, [string, string]> = {
@@ -113,7 +114,7 @@ export default function NewDesignPage() {
       setSeed(nextSeed);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      setNotice(err instanceof ApiError && err.status ? err.message : "Layout service unavailable — check that the NEXORA API is running and try again.");
+      setNotice(err instanceof ApiError && err.status ? err.message : "Layout service unavailable — check that the VASTUX API is running and try again.");
     } finally {
       setGenerating(false);
     }
@@ -150,8 +151,8 @@ export default function NewDesignPage() {
 
   return <main className="nd-page">
     <aside className="nd-side">
-      <Link href="/" className="nd-logo" aria-label="NEXORA home">
-        <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text"/>
+      <Link href="/" className="nd-logo" aria-label="VASTUX home">
+        <BrandLogo variant="sidebar" priority />
       </Link>
       <ol className="nd-steps">
         {STEPS.map((s, i) => {
@@ -183,7 +184,7 @@ export default function NewDesignPage() {
     {!result ? (
       <section className="nd-brief">
         <h1 className="nd-title">Let&apos;s design <span>your home.</span></h1>
-        <p className="nd-lede">Set your plot size and the rooms you need. NEXORA generates validated layout options you can open and edit in the 2D studio.</p>
+        <p className="nd-lede">Set your plot size and the rooms you need. VASTUX generates validated layout options you can open and edit in the 2D studio.</p>
         <div className="nd-grid">
           <form className="nd-card" onSubmit={(e) => { e.preventDefault(); runGeneration(0); }}>
             <label className="nd-field">

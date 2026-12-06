@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, use } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/common/BrandLogo";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -339,7 +339,7 @@ export default function HouseDesignStudio({ params: routeParams }: { params: Pro
       <header className="hd-top">
         <div className="hd-top-left">
           <Link href={`/studio/${params.projectId}/3d`} className="hd-back" title="Back to the 3D model" aria-label="Back to the 3D model"><ArrowLeft size={17} /></Link>
-          <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text hd-wordmark" priority />
+          <BrandLogo variant="header" priority />
           <div className="hd-crumb">
             <strong>{projectName || (isDemo ? "Demo plan" : "Untitled design")}</strong>
             <span>House design</span>

@@ -270,7 +270,7 @@ export function ExportPanel({ scene, projectName, design, plan, objects }: { sce
     if (!picked) return;
     const parsed = parseProjectFile(await picked.text());
     if (!parsed) {
-      setMessage({ ok: false, text: "That is not a NEXORA design file." });
+      setMessage({ ok: false, text: "That is not a VASTUX design file." });
       return;
     }
     house.restoreDocument(parsed.document);

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, use } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -52,7 +51,8 @@ import { ExportModal } from "@/components/export/ExportModal";
 import { StructuralPlanningModal } from "@/components/structural/StructuralPlanningModal";
 import { FeedbackModal } from "@/components/feedback/FeedbackModal";
 import { VersionModal } from "@/components/common/VersionModal";
-import { NEXORA_VERSION } from "@/lib/telemetry";
+import { BrandLogo } from "@/components/common/BrandLogo";
+import { VASTUX_VERSION } from "@/lib/telemetry";
 import { DEFAULT_TERRACE_CONFIG, DEFAULT_EXTERIOR_CONFIG, type TerraceConfig, type ExteriorConfig } from "@/lib/terrace-catalog";
 import { createProject, saveDesign } from "@/lib/api";
 import { buildSceneGeometry } from "@/lib/scene-geometry";
@@ -392,7 +392,7 @@ export default function Preview3DPage({ params: routeParams }: { params: Promise
       <header className="studio-topbar">
         <div className="studio-topbar-left">
           <Link href={`/studio/${params.projectId}`} className="brand" title="Back to 2D Editor">
-            <Image src="/wordmark.png" alt="NEXORA" width={900} height={129} className="wordmark-text" priority />
+            <BrandLogo variant="header" priority />
           </Link>
           <div className="studio-tag">
             <Sparkles size={11} style={{ verticalAlign: "middle" }} /> 3D Studio
@@ -449,10 +449,10 @@ export default function Preview3DPage({ params: routeParams }: { params: Promise
           <button
             className="button"
             onClick={() => setShowAppVersionModal(true)}
-            title="NEXORA Studio Beta Release Notes"
+            title="VASTUX Studio Beta Release Notes"
             style={{ padding: "4px 8px", fontSize: 11, fontFamily: "monospace" }}
           >
-            {NEXORA_VERSION}
+            {VASTUX_VERSION}
           </button>
           <button className="button" onClick={handleScreenshot} title="Export PNG screenshot">
             <Camera size={14} style={{ marginRight: 5 }} />Screenshot

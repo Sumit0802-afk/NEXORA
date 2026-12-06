@@ -1,5 +1,5 @@
 /* ============================================================
-   NEXORA — Design System v3
+   VASTUX — Design System v3
    ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap');
 
@@ -4270,7 +4270,7 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
 }
 
 /* Modal for version history & layout suggestions */
-.nexora-modal-overlay {
+.vastux-modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(18, 14, 38, 0.65);
@@ -4281,7 +4281,7 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   padding: 20px;
 }
 
-.nexora-modal-card {
+.vastux-modal-card {
   background: #FFFFFF;
   border-radius: 16px;
   box-shadow: 0 20px 48px rgba(20, 16, 50, 0.28);
@@ -4294,7 +4294,7 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   border: 1px solid #EAE6F2;
 }
 
-.nexora-modal-header {
+.vastux-modal-header {
   padding: 18px 24px;
   border-bottom: 1px solid #ECE7F5;
   display: flex;
@@ -4302,19 +4302,19 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   justify-content: space-between;
 }
 
-.nexora-modal-header h3 {
+.vastux-modal-header h3 {
   margin: 0;
   font-size: 18px;
   color: #241E5C;
 }
 
-.nexora-modal-body {
+.vastux-modal-body {
   padding: 20px 24px;
   overflow-y: auto;
   flex: 1;
 }
 
-.nexora-modal-footer {
+.vastux-modal-footer {
   padding: 14px 24px;
   border-top: 1px solid #ECE7F5;
   background: #FAF9FD;
@@ -4449,7 +4449,7 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
 .auth-page { font-family: var(--font-auth), var(--font-sans); min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 32px 16px; background: #F8F6F0; position: relative; isolation: isolate; overflow: hidden; }
 .auth-card { display: grid; grid-template-columns: 0.9fr 1.1fr; width: 100%; max-width: 980px; min-height: 620px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 1px 2px rgba(48,42,101,.06), 0 24px 64px rgba(48,42,101,.16); }
 .auth-brand { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 40px 36px; color: #fff; background: linear-gradient(160deg, #302A65 0%, #4137A0 55%, #5146A5 100%); overflow: hidden; }
-.auth-wordmark { display: block; align-self: flex-start; flex: none; width: auto; height: 18px; max-width: none; object-fit: contain; filter: brightness(0) invert(1); }
+.auth-wordmark { display: block; align-self: flex-start; flex: none; }
 .auth-brand-copy { position: relative; z-index: 2; max-width: 300px; }
 .auth-welcome { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #FFF4D6; }
 .auth-brand h2 { margin: 0 0 14px; font-size: 32px; line-height: 1.18; font-weight: 800; letter-spacing: -0.015em; }
@@ -4879,4 +4879,254 @@ select.nd-input { appearance: none; -webkit-appearance: none; background: #fff u
   .studio-inspector { max-height: none; width: 100%; box-sizing: border-box; flex-direction: column; flex-wrap: nowrap; overflow: visible; padding: 14px; border-radius: 14px; }
   .studio-style-grid { grid-template-columns: repeat(2, 1fr); }
   .studio-confirm-actions { flex-wrap: wrap; }
+}
+
+/* ── VASTUX Logo Badge (proper dark architectural blueprint background) ── */
+.vx-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #190d33 0%, #0d061c 70%, #070311 100%);
+  border: 1px solid rgba(155, 114, 255, 0.34);
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-shadow: 0 3px 14px rgba(17, 8, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+  line-height: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.vx-logo-badge:hover {
+  border-color: rgba(168, 85, 247, 0.58);
+  box-shadow: 0 5px 18px rgba(124, 58, 237, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.vx-logo-img {
+  display: block;
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.vx-logo-header {
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.vx-logo-header .vx-logo-img {
+  height: 28px;
+}
+.vx-logo-auth {
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(11, 5, 26, 0.88);
+  border: 1px solid rgba(179, 148, 255, 0.38);
+  box-shadow: 0 8px 24px rgba(8, 4, 20, 0.45);
+}
+.vx-logo-auth .vx-logo-img {
+  height: 36px;
+}
+.vx-logo-sidebar {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.vx-logo-sidebar .vx-logo-img {
+  height: 44px;
+  width: 100%;
+  object-fit: contain;
+}
+.vx-logo-account {
+  padding: 5px 11px;
+  border-radius: 10px;
+}
+.vx-logo-account .vx-logo-img {
+  height: 28px;
+}
+.vx-logo-sheet {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(11, 5, 26, 0.92);
+}
+.vx-logo-sheet .vx-logo-img {
+  height: 30px;
+}
+@media (max-width: 760px) {
+  .vx-logo-header .vx-logo-img,
+  .vx-logo-account .vx-logo-img {
+    height: 24px;
+  }
+  .vx-logo-sidebar .vx-logo-img {
+    height: 36px;
+  }
+}
+
+/* ── VASTUX Website Open Animation (StartupSplash) ── */
+.vx-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 44%, #1a0d36 0%, #0b0519 56%, #05020b 100%);
+  overflow: hidden;
+  cursor: pointer;
+  animation: vx-splash-in 0.35s ease-out both;
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vx-splash-exit {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+.vx-splash-grid {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 72%);
+  animation: vx-grid-drift 3s ease-out forwards;
+  pointer-events: none;
+}
+.vx-splash-glow {
+  position: absolute;
+  width: min(76vw, 580px);
+  height: min(44vw, 280px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.38) 0%, rgba(81, 70, 165, 0.14) 50%, transparent 75%);
+  filter: blur(36px);
+  animation: vx-glow-pulse 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.vx-splash-lines {
+  position: absolute;
+  width: min(92vw, 760px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.vx-draw-rect {
+  stroke: rgba(168, 85, 247, 0.36);
+  stroke-width: 1.25;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: vx-line-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+.vx-draw-axis {
+  stroke: rgba(139, 92, 246, 0.18);
+  stroke-width: 1;
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: vx-line-draw 0.9s ease-out 0.12s forwards;
+}
+.vx-draw-corner {
+  stroke: #c084fc;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: vx-line-draw 0.65s ease-out 0.25s forwards;
+}
+.vx-splash-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  max-width: min(86vw, 480px);
+}
+.vx-splash-card {
+  position: relative;
+  width: 100%;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(20, 10, 42, 0.95), rgba(9, 4, 20, 0.98));
+  border: 1px solid rgba(168, 85, 247, 0.42);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(147, 51, 234, 0.28);
+  overflow: hidden;
+  animation: vx-card-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.vx-splash-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(216, 180, 254, 0.18) 48%, rgba(255, 255, 255, 0.22) 50%, transparent 78%);
+  transform: translateX(-120%);
+  animation: vx-sheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+  pointer-events: none;
+}
+.vx-splash-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.vx-splash-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(74vw, 300px);
+  animation: vx-meta-in 0.65s ease-out 0.35s both;
+}
+.vx-splash-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: rgba(233, 224, 255, 0.78);
+  text-align: center;
+  white-space: nowrap;
+}
+.vx-splash-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.18);
+  overflow: hidden;
+}
+.vx-splash-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6d28d9 0%, #a855f7 55%, #e9d5ff 100%);
+  transform-origin: left center;
+  animation: vx-bar-fill 1.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+@keyframes vx-splash-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vx-grid-drift {
+  from { transform: scale(1.06); opacity: 0.3; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes vx-glow-pulse {
+  from { transform: scale(0.95); opacity: 0.7; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+@keyframes vx-line-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vx-card-reveal {
+  0% { opacity: 0; transform: translateY(16px) scale(0.9); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes vx-sheen {
+  to { transform: translateX(130%); }
+}
+@keyframes vx-meta-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vx-bar-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-splash { display: none; }
 }
